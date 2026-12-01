@@ -1,0 +1,109 @@
+$ python gen_sales.py
+Return code: 0
+STDOUT:
+tie between ('C002', 'C015')
+wrote 120 orders
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+
+$ python sales_analytics.py
+Return code: 0
+STDOUT:
+
+=== Task 3: DataQualityError, pipeline continues ===
+rows in file: 120 | valid orders: 114 | rejected: 6
+  DataQualityError: order S0005: missing unit_price
+  DataQualityError: order S0025: missing unit_price
+  DataQualityError: order S0038: missing unit_price
+  DataQualityError: order S0043: missing unit_price
+  DataQualityError: order S0074: missing unit_price
+  DataQualityError: order S0103: missing unit_price
+raised and caught directly: order S9999: missing unit_price
+the generator kept yielding after each bad row, so all 114 valid rows were processed
+
+=== Task 1: six analytics functions ===
+1. revenue per category:
+   Apparel         136,263.00
+   Electronics     590,386.50
+   Furniture       947,098.00
+   Grocery          33,190.50
+2. top 5 customers:
+   C017    233,074.50
+   C022    201,420.50
+   C025    176,676.50
+   C013    167,146.50
+   C002    153,732.00
+3. high-value (>= 5,000): 68 orders, revenue 1,625,523.00 | low-value: 46 orders, revenue 81,415.00
+4. monthly sales:
+   2026-01    326,888.50
+   2026-02    257,893.50
+   2026-03    236,775.00
+   2026-04    361,723.50
+   2026-05    240,476.00
+   2026-06    283,181.50
+5. repeat customers: 20 of 22 customers; most orders: [('C022', 12), ('C017', 10), ('C013', 9)]
+6. average basket: 14,973.14
+
+=== Task 2: statistics.mean and region -> city -> order count ===
+mean order value (statistics.mean on Decimals): 14973.14035087719298245614035
+median order value: 8560.25
+  East  {'Kolkata': 21}
+  North {'Delhi': 7, 'Jaipur': 4}
+  South {'Chennai': 33, 'Madurai': 14}
+  West  {'Mumbai': 15, 'Pune': 20}
+sum of all counts: 114
+
+=== Task 4: comparison with the SQL results ===
+MATCH     revenue per category
+DIFFERENT top 5 customers
+            Python only: [('C002', 153732.0)]
+            SQL only   : [('C015', 153732.0)]
+            after adding the same tie-break (revenue DESC, customer_id) to both -> MATCH: ('C002', 153732.0)
+DIFFERENT high / low split
+            Python only: [('low', 46)]
+            SQL only   : [('low', 52)]
+            after excluding NULL prices in SQL -> MATCH
+MATCH     monthly sales
+DIFFERENT repeat customers
+            Python only: [('C002', 8), ('C008', 8), ('C012', 5), ('C015', 8), ('C022', 12)]
+            SQL only   : [('C002', 9), ('C008', 9), ('C012', 6), ('C015', 9), ('C022', 13)]
+            after excluding NULL prices in SQL -> MATCH
+MATCH     average basket
+DIFFERENT orders by region/city
+            Python only: [('East', 'Kolkata', 21), ('South', 'Chennai', 33), ('West', 'Mumbai', 15), ('West', 'Pune', 20)]
+            SQL only   : [('East', 'Kolkata', 22), ('South', 'Chennai', 35), ('West', 'Mumbai', 16), ('West', 'Pune', 22)]
+            after excluding NULL prices in SQL -> MATCH
+reports that differed: ['top 5 customers', 'high / low split', 'repeat customers', 'orders by region/city']
+customers ranked 4 to 7 (note the tie for 5th place): [('C013', 167146.5), ('C002', 153732.0), ('C015', 153732.0), ('C010', 126932.0)]
+orders with NULL price in SQL: [('S0005', 'C002', 'Kolkata'), ('S0025', 'C015', 'Pune'), ('S0038', 'C008', 'Chennai'), ('S0043', 'C022', 'Chennai'), ('S0074', 'C021', 'Pune'), ('S0103', 'C012', 'Mumbai')]
+
+=== Rounding rule: Python round() versus SQL ROUND ===
+  value 0.5    Python round() -> 0      SQL ROUND -> 1.0    Decimal ROUND_HALF_UP -> 1
+  value 1.5    Python round() -> 2      SQL ROUND -> 2.0    Decimal ROUND_HALF_UP -> 2
+  value 2.5    Python round() -> 2      SQL ROUND -> 3.0    Decimal ROUND_HALF_UP -> 3
+  value 0.125  Python round() -> 0.12   SQL ROUND -> 0.13   Decimal ROUND_HALF_UP -> 0.13
+  value 0.375  Python round() -> 0.38   SQL ROUND -> 0.38   Decimal ROUND_HALF_UP -> 0.38
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
