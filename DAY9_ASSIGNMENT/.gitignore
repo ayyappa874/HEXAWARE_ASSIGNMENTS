@@ -1,0 +1,11 @@
+# SQL Server / database local files
+*.mdf
+*.ldf
+*.bak
+*.trn
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
