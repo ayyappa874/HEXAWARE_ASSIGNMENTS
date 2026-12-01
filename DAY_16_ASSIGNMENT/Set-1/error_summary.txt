@@ -1,0 +1,25 @@
+PAYMENT FILE ERROR SUMMARY
+==================================================
+rows read      : 200
+rows accepted  : 164
+rows rejected  : 36
+
+Failures per error type
+--------------------------------------------------
+  ValidationError         14   lines [12, 23, 39, 54, 67, 98, 110, 128, 143, 155, 167, 177, 191, 200]
+  ValueError               8   lines [8, 32, 59, 91, 121, 150, 172, 189]
+  InvalidAmountError       8   lines [16, 45, 74, 103, 134, 161, 182, 196]
+  ReconciliationError      6   lines [28, 82, 116, 148, 175, 193]
+
+Original exception chained with 'raise ... from'
+--------------------------------------------------
+  InvalidOperation         8
+  KeyError                 5
+
+Accepted amount per payment mode
+--------------------------------------------------
+  CARD                 40,846.12
+  NETBANKING           43,929.06
+  UPI                  53,730.94
+  WALLET               58,617.42
+  TOTAL               197,123.54

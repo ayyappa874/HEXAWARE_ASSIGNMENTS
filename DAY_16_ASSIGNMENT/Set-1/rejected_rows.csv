@@ -1,0 +1,37 @@
+line_no,txn_id,error_type,reason,chained_cause
+8,TXN0007,ValueError,'12O.50' is not a number,InvalidOperation
+12,TXN0011,ValidationError,missing column 'settled_amount',KeyError
+16,TXN0015,InvalidAmountError,amount '0.00' must be above 0 and at most 1000000,
+23,TXN0022,ValidationError,payment mode 'CRYPTO' is not allowed,
+28,TXN0027,ReconciliationError,file amount 1837.38 but settled 1827.38 (difference -10.00),
+32,TXN0031,ValueError,'abc' is not a number,InvalidOperation
+39,TXN0038,ValidationError,customer_id is blank,
+45,TXN0044,InvalidAmountError,amount '-250.00' must be above 0 and at most 1000000,
+54,TXN0053,ValidationError,missing column 'settled_amount',KeyError
+59,TXN0058,ValueError,'' is not a number,InvalidOperation
+67,TXN0066,ValidationError,payment mode 'CHEQUE' is not allowed,
+74,TXN0073,InvalidAmountError,amount '1500000.00' must be above 0 and at most 1000000,
+82,TXN0081,ReconciliationError,file amount 878.35 but settled 878.34 (difference -0.01),
+91,TXN0090,ValueError,"'1,200.00' is not a number",InvalidOperation
+98,TXN0097,ValidationError,customer_id is blank,
+103,TXN0102,InvalidAmountError,amount 'NaN' must be above 0 and at most 1000000,
+110,TXN0109,ValidationError,payment mode '' is not allowed,
+116,TXN0115,ReconciliationError,file amount 1097.99 but settled 1347.99 (difference +250.00),
+121,TXN0120,ValueError,'₹500' is not a number,InvalidOperation
+128,TXN0127,ValidationError,missing column 'settled_amount',KeyError
+134,TXN0133,InvalidAmountError,amount '-0.01' must be above 0 and at most 1000000,
+143,TXN0142,ValidationError,customer_id is blank,
+148,TXN0147,ReconciliationError,file amount 2334.17 but settled 2333.17 (difference -1.00),
+150,TXN0149,ValueError,'--5' is not a number,InvalidOperation
+155,TXN0154,ValidationError,payment mode 'BARTER' is not allowed,
+161,TXN0160,InvalidAmountError,amount '0' must be above 0 and at most 1000000,
+167,TXN0166,ValidationError,missing column 'settled_amount',KeyError
+172,TXN0171,ValueError,'5e' is not a number,InvalidOperation
+175,TXN0174,ReconciliationError,file amount 883.48 but settled 958.98 (difference +75.50),
+177,TXN0176,ValidationError,payment mode 'upi' is not allowed,
+182,TXN0181,InvalidAmountError,amount '2000000' must be above 0 and at most 1000000,
+189,TXN0188,ValueError,'N/A' is not a number,InvalidOperation
+191,TXN0190,ValidationError,customer_id is blank,
+193,TXN0192,ReconciliationError,file amount 563.53 but settled 63.53 (difference -500.00),
+196,TXN0195,InvalidAmountError,amount 'Infinity' must be above 0 and at most 1000000,
+200,TXN0199,ValidationError,missing column 'settled_amount',KeyError

@@ -1,0 +1,95 @@
+$ python gen_input.py
+Return code: 0
+STDOUT:
+wrote 200 rows
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+
+$ python payment_ingest.py
+Return code: 0
+STDOUT:
+
+=== Task 2: context manager guarantees the audit log is closed ===
+inside with  -> log.closed = False
+after  with  -> log.closed = True
+RuntimeError propagated: unexpected failure inside the block | log2.closed = True
+contextlib version closed: True
+
+=== Task 1 and 3: ingest the 200-row file ===
+audit log closed: True
+processed 200 rows -> 164 valid, 36 rejected
+first reject of each kind (original cause chained with 'from'):
+  line   8 TXN0007 ValueError           '12O.50' is not a number  [cause: InvalidOperation]
+  line  12 TXN0011 ValidationError      missing column 'settled_amount'  [cause: KeyError]
+  line  16 TXN0015 InvalidAmountError   amount '0.00' must be above 0 and at most 1000000  [cause: none]
+  line  28 TXN0027 ReconciliationError  file amount 1837.38 but settled 1827.38 (difference -10.00)  [cause: none]
+chain check: ValidationError.__cause__ -> KeyError('amount')
+
+=== Task 3: correct order of except blocks ===
+wrong order: caught by PaymentError (the specific handler below can never run)
+right order: caught by InvalidAmountError
+InvalidAmountError MRO: ['InvalidAmountError', 'ValidationError', 'PaymentError', 'Exception']
+
+=== Task 4: two anti-patterns removed ===
+bad  version total: 63,762.20  (no error, no log: it skipped the unreadable rows silently and counted the negative amount)
+fixed version total: 64,012.20  and reports 5 problem rows:
+  line   8: ValueError: '12O.50' is not a number
+  line  16: InvalidAmountError: amount '0.00' must be above 0 and at most 1000000
+  line  32: ValueError: 'abc' is not a number
+  line  45: InvalidAmountError: amount '-250.00' must be above 0 and at most 1000000
+  line  59: ValueError: '' is not a number
+bare except SWALLOWED KeyboardInterrupt - the operator cannot stop the job
+specific except: KeyboardInterrupt propagated as it should
+
+=== Task 5: comprehensions and Counter -> error summary report ===
+PAYMENT FILE ERROR SUMMARY
+==================================================
+rows read      : 200
+rows accepted  : 164
+rows rejected  : 36
+
+Failures per error type
+--------------------------------------------------
+  ValidationError         14   lines [12, 23, 39, 54, 67, 98, 110, 128, 143, 155, 167, 177, 191, 200]
+  ValueError               8   lines [8, 32, 59, 91, 121, 150, 172, 189]
+  InvalidAmountError       8   lines [16, 45, 74, 103, 134, 161, 182, 196]
+  ReconciliationError      6   lines [28, 82, 116, 148, 175, 193]
+
+Original exception chained with 'raise ... from'
+--------------------------------------------------
+  InvalidOperation         8
+  KeyError                 5
+
+Accepted amount per payment mode
+--------------------------------------------------
+  CARD                 40,846.12
+  NETBANKING           43,929.06
+  UPI                  53,730.94
+  WALLET               58,617.42
+  TOTAL               197,123.54
+
+files written: valid_payments.csv, rejected_rows.csv, error_summary.txt, audit.log
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
