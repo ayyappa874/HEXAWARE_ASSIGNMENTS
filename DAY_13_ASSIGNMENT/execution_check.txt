@@ -1,0 +1,59 @@
+Execution return code: 0
+
+STDOUT:
+
+--- Task 1: Learner and Course as dictionary keys ---
+a1 == a2: True | hash equal: True
+dict size after two equal keys: 1 -> {Learner('L101', 'Asha'): 90}
+lookup with another equal Course: 30
+set of 4 learners with 2 repeated ids: 2
+
+--- Task 3: parsing and validation ---
+valid: 7  malformed: 5
+  line  8: 'X999|Bad|2024-03-01|P'          -> bad learner id 'X999'
+  line  9: 'L104|Divya|2024-13-45|P'        -> bad date '2024-13-45'
+  line 10: 'L105|Karthik|2024-03-01'        -> expected 4 fields, found 3
+  line 11: 'L106|Priya|2024-03-01|Z'        -> bad status 'Z'
+  line 12: 'L107|R2D2|2024-03-01|P'         -> bad name 'R2D2'
+
+--- Task 2: attendance report ---
+======= ATTENDANCE REPORT - MARCH 2024 =======
+
+ID      Name           Present  Total        %
+----------------------------------------------
+L101    Asha                 1      2    50.0%
+L102    Ravi Kumar           2      2   100.0%
+L103    Meena                2      3    66.7%
+----------------------------------------------
+OVERALL                      5      7    71.4%
+==============================================
+
+--- Task 4: frozen dataclass ---
+AttendanceRecord(learner_id='L101', name='Asha', date='2024-03-01', status='P')
+modification blocked -> FrozenInstanceError: cannot assign to field 'status'
+
+--- Task 5: staticmethod and classmethod ---
+  is_valid_id('L101') -> True
+  is_valid_id('l101') -> False
+  is_valid_id('L10') -> False
+  is_valid_id('A101') -> False
+  is_valid_id('L1O1') -> False
+  from_dict -> Learner('L205', 'Karthik Raja')
+  from_dict with bad id -> invalid learner id: '123'
+
+--- Strings are immutable ---
+  s[0] = 'X' -> 'str' object does not support item assignment
+  s = L101 | s.replace(...) = X101 | different objects: True
+
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
