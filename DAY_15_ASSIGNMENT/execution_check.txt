@@ -1,0 +1,85 @@
+Python executable: /opt/pyvenv/bin/python
+Execution return code: 0
+
+STDOUT:
+
+=== Task 1: due date and overdue days (now = 2026-11-30 12:00 UTC (UTC+0000)) ===
+Invoice  Zone             Issued (local)    Due (local)        Overdue
+INV-001  Asia/Kolkata     2026-09-15 10:00  2026-10-15 10:00       46
+INV-002  America/New_York 2026-10-10 09:00  2026-11-09 09:00       21
+INV-003  UTC              2026-10-20 08:00  2026-11-19 08:00       11
+INV-004  America/New_York 2026-11-10 09:00  2026-12-10 09:00        0
+INV-005  Asia/Kolkata     2026-10-15 11:00  2026-11-14 11:00       16
+INV-006  America/New_York 2026-09-15 09:00  2026-10-15 09:00     paid
+INV-007  UTC              2026-10-20 09:00  2026-11-19 09:00       11
+INV-008  Asia/Kolkata     2026-10-31 22:00  2026-11-30 22:00        0
+
+=== Task 2: converting between UTC, Asia/Kolkata and America/New_York ===
+  UTC              2026-11-30 18:00 UTC (UTC+0000)
+  Asia/Kolkata     2026-11-30 23:30 IST (UTC+0530)
+  America/New_York 2026-11-30 13:00 EST (UTC-0500)
+  New York in July : 2026-07-15 14:00 EDT (UTC-0400)   (daylight saving)
+  Kolkata in July  : 2026-07-15 23:30 IST (UTC+0530)   (no daylight saving)
+naive versus aware:
+  naive.tzinfo = None | naive.utcoffset() = None
+  aware.tzinfo = UTC | aware.utcoffset() = 0:00:00
+  naive.replace(tzinfo=KOLKATA) -> same wall time, now labelled : 2026-11-30 18:00 IST (UTC+0530)
+  aware.astimezone(KOLKATA)     -> same instant, different wall time: 2026-11-30 23:30 IST (UTC+0530)
+
+=== Task 3: next working day ===
+  after Thu 26 Nov 2026 -> Fri 27 Nov 2026
+  after Fri 27 Nov 2026 -> Mon 30 Nov 2026
+  after Sat 28 Nov 2026 -> Mon 30 Nov 2026
+  after Thu 24 Dec 2026 -> Mon 28 Dec 2026
+
+=== Task 4: Optional return and guard clauses ===
+find_invoice('INV-003') -> Globex Ltd
+find_invoice('INV-999') -> None
+  INV-001: 46 days overdue, amount 12,000.00
+  INV-004: not overdue (due 10 Dec 2026)
+  INV-006: already paid
+  INV-008: not overdue (due 30 Nov 2026)
+  INV-999: not found
+
+=== Task 5: overdue invoices, most days overdue first, then largest amount ===
+  INV-001   46 days   12,000.00  Asha Traders
+  INV-002   21 days    8,000.00  Acme Corp
+  INV-005   16 days    9,000.00  Meena Stores
+  INV-003   11 days   15,000.00  Globex Ltd
+  INV-007   11 days    7,000.00  Hooli
+
+=== Boundary and time-zone cases (10) ===
+1. Due date crossing the New York DST end: wall-clock +30 days, but 721 real hours
+     issued 2026-10-10 09:00 EDT (UTC-0400) -> due 2026-11-09 09:00 EST (UTC-0500); elapsed 721 h (not 720)
+2. Same moment, different calendar date: Kolkata 00:30 is the previous day in UTC
+     2026-11-01 00:30 IST (UTC+0530) == 2026-10-31 19:00 UTC (UTC+0000); dates 2026-11-01 vs 2026-10-31
+3. Overdue day count depends on the zone used (due 23:00 in New York is already the next day in UTC)
+     now = 2026-12-01 05:00 EST (UTC-0500): local zone -> 1 day(s), UTC dates -> 0 day(s)
+4. Exactly on the due date is not overdue; one day later is 1 day overdue
+     due 19 Nov: on due date -> 0, next day -> 1
+5. Month-end and leap year: +30 days from 30 Jan
+     2028-01-30 -> 2028-02-29;  2027-01-30 -> 2027-03-01
+6. Ambiguous local time when New York clocks go back (01:30 on 1 Nov 2026)
+     fold=0 -> 05:30 UTC (EDT), fold=1 -> 06:30 UTC (EST)
+7. Non-existent local time when clocks go forward (02:30 on 8 Mar 2026)
+     written 02:30, after a round trip through UTC it becomes 03:30 EDT
+8. Next working day: Friday -> Monday; holiday Monday -> Tuesday
+     Fri 27 Nov -> Mon 30 Nov; with 30 Nov a holiday -> Tue 1 Dec
+9. Next working day over a holiday chain and the year end
+     Thu 24 Dec -> Tue 29 Dec (25 Dec holiday, weekend, 28 Dec holiday); Thu 31 Dec -> Mon 4 Jan 2027
+10. Naive and aware datetimes cannot be compared
+     TypeError: can't compare offset-naive and offset-aware datetimes
+10 boundary cases passed
+
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
