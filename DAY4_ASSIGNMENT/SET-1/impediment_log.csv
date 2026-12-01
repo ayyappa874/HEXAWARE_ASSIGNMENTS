@@ -1,0 +1,5 @@
+ID,Impediment,Impact,Owner,Action/Escalation,Status
+I-01,Payment sandbox credentials expire intermittently,Top-up testing may be delayed,Kiran / Integration Owner,Raise to payment-provider contact; request stable test credentials and expiry details,Open
+I-02,Frontend response contract is not final,Balance screen integration may need rework,Ananya / Frontend Lead,Agree API schema in a short developer huddle and update contract,In progress
+I-03,Transfer limit rule needs business confirmation,Transfer acceptance criteria cannot be finalised,Harish / Product Owner,Product Owner obtains business rule and records it in acceptance criteria,Open
+I-04,Refund-to-wallet request introduced on Day 4,Potential impact on sprint scope and capacity,Product Owner,Discuss trade-offs with Developers; defer lower-priority story if feasible,Decision recorded
