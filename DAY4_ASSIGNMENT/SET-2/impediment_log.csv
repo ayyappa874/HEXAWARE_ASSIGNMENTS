@@ -1,0 +1,9 @@
+Field,Details
+Impediment,Payment-gateway sandbox required by the seat-upgrade story is unavailable.
+Impact,"The team cannot validate payment authorisation, decline, timeout, refund or successful seat-upgrade flows end to end. A-05 is blocked and must not be represented as Done."
+Owner,Scrum Master coordinates removal; payment integration lead is the technical contact; Product Owner owns scope/prioritisation decisions.
+Immediate action,"Open a priority incident with the gateway provider; request outage status, ETA and an alternate test environment."
+Escalation path,Payment integration lead → gateway provider support / account contact → engineering manager or vendor manager if SLA is breached → Product Owner informed of forecast impact.
+Expected resolution,Provider restores sandbox or supplies an approved alternate environment and test credentials; target ETA requested within one business day.
+Workaround,"Continue non-payment check-in stories; prepare contract tests/mocks only for development feedback, clearly marking them as not a substitute for sandbox verification."
+Status,Blocked – monitor daily; replan if no credible ETA.
