@@ -1,0 +1,84 @@
+Execution return code: 0
+
+STDOUT:
+
+=== Input: raw registrations ===
+23 registrations received
+  PY201: 8 registrations, 3 seats, prerequisites ['PY101']
+  DS201: 7 registrations, 3 seats, prerequisites ['PY101', 'ST101']
+  ML301: 8 registrations, 2 seats, prerequisites ['DS101', 'PY101', 'ST101']
+
+=== Task 5: frozenset prerequisites and eligibility ===
+  not eligible: Lakshmi PY201  missing ['PY101']
+  not eligible: Ravi    ML301  missing ['DS101']
+  not eligible: Divya   ML301  missing ['DS101']
+eligible: 20  rejected: 3
+frozenset is hashable (can be a dict key): True
+cannot be changed -> 'frozenset' object has no attribute 'add'
+
+=== Task 2: remove duplicate registrations (same learner + course) ===
+before: 20  after: 17  duplicates removed: 3
+  dropped Ravi PY201 at 01 Apr 12:20; kept the one at 01 Apr 09:30
+  dropped Arun DS201 at 01 Apr 10:10; kept the one at 01 Apr 09:10
+  dropped Pooja ML301 at 01 Apr 14:00; kept the one at 01 Apr 10:05
+
+=== Task 1: heapq waitlist (senior first, then earlier registration) ===
+PY201 (3 seats)
+  seat    : Meena    seniority 8  registered 01 Apr 09:15
+  seat    : Asha     seniority 6  registered 01 Apr 09:00
+  seat    : Priya    seniority 3  registered 01 Apr 10:30
+  waiting : Ravi     seniority 2  registered 01 Apr 09:30
+  waiting : Sneha    seniority 2  registered 01 Apr 10:40
+  waiting : Karthik  seniority 1  registered 01 Apr 10:00
+DS201 (3 seats)
+  seat    : Vikram   seniority 7  registered 01 Apr 10:20
+  seat    : Pooja    seniority 6  registered 01 Apr 11:10
+  seat    : Arun     seniority 5  registered 01 Apr 09:10
+  waiting : Divya    seniority 4  registered 01 Apr 09:20
+  waiting : Priya    seniority 3  registered 01 Apr 09:40
+  waiting : Naveen   seniority 3  registered 01 Apr 10:50
+ML301 (2 seats)
+  seat    : Meena    seniority 8  registered 01 Apr 09:35
+  seat    : Vikram   seniority 7  registered 01 Apr 10:15
+  waiting : Asha     seniority 6  registered 01 Apr 09:25
+  waiting : Pooja    seniority 6  registered 01 Apr 10:05
+  waiting : Arun     seniority 5  registered 01 Apr 09:55
+-- Meena cancels ML301 -> promoted: ['Asha']
+   ML301 roster now: ['Vikram', 'Asha']
+tie on seniority AND time -> arrival order decides: ['Naveen', 'Priya'] (the counter stops Python from comparing two Registration objects, which would raise TypeError)
+
+=== Task 3: sort the final roster by course, score (high first), name ===
+  DS201  score 93  Pooja
+  DS201  score 85  Arun
+  DS201  score 70  Vikram
+  ML301  score 88  Asha
+  ML301  score 70  Vikram
+  PY201  score 91  Meena
+  PY201  score 88  Asha
+  PY201  score 79  Priya
+key function == total_ordering approach: True
+key function == cmp_to_key approach    : True
+total_ordering gives <, <=, >, >=: True True False False
+
+=== Task 4: generator yields the roster one batch at a time ===
+generator created; nothing has run yet: generator
+    [generator] building batch starting at index 0
+first next(): ['Pooja', 'Arun', 'Vikram']
+    [generator] building batch starting at index 3
+second next(): ['Asha', 'Vikram', 'Meena']
+remaining batches via for loop:
+    [generator] building batch starting at index 6
+  batch 3: ['Asha', 'Priya']
+
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
