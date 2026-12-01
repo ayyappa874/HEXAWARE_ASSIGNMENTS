@@ -1,0 +1,159 @@
+REFERENCE OUTPUT FROM ASSIGNMENT DOCUMENT
+
+python main.py   (daily limit 4: break is triggered, the else part is skipped)
+=== Loan Eligibility Engine - pre-screening run ===
+--- Batch: 10 applicants, daily approval limit = 4 ---
+ 1. Arun    APPROVED EXCELLENT 10.50%  EMI    16,251  burden  19.1%  Premium Personal Loan
+      reason: all rules passed
+ 2. Bala    APPROVED GOOD      12.50%  EMI    13,290  burden  35.5%  Standard Personal Loan
+      reason: all rules passed
+ 3. Chitra  REJECTED GOOD      12.50%  EMI     9,461  burden  23.7%  Standard Personal Loan
+      reason: age 19 is below the minimum of 21
+ 4. Hema    SKIPPED - invalid record: zero income
+ 5. Deepak  REJECTED POOR       0.00%  EMI         0  burden  10.0%  No product
+      reason: credit score 640 is in the POOR band
+ 6. Elan    APPROVED GOOD      12.50%  EMI    15,948  burden  22.8%  Standard Personal Loan
+      reason: all rules passed
+ 7. Farah   REFERRED FAIR      15.50%  EMI     8,728  burden  26.1%  Secured Starter Loan
+      reason: self-employed needs a score of 700 or more
+ 8. Gokul   APPROVED EXCELLENT 10.50%  EMI    17,195  burden  31.0%  Premium Personal Loan
+      reason: all rules passed
+Daily approval limit of 4 reached after applicant 8; 2 application(s) carried over to the next day.
+Summary: approved=4, skipped as invalid=1
+
+python main.py 20   (limit never reached: the loop-else message is printed)
+=== Loan Eligibility Engine - pre-screening run ===
+--- Batch: 10 applicants, daily approval limit = 20 ---
+ 1. Arun    APPROVED EXCELLENT 10.50%  EMI    16,251  burden  19.1%  Premium Personal Loan
+      reason: all rules passed
+ 2. Bala    APPROVED GOOD      12.50%  EMI    13,290  burden  35.5%  Standard Personal Loan
+      reason: all rules passed
+ 3. Chitra  REJECTED GOOD      12.50%  EMI     9,461  burden  23.7%  Standard Personal Loan
+      reason: age 19 is below the minimum of 21
+ 4. Hema    SKIPPED - invalid record: zero income
+ 5. Deepak  REJECTED POOR       0.00%  EMI         0  burden  10.0%  No product
+      reason: credit score 640 is in the POOR band
+ 6. Elan    APPROVED GOOD      12.50%  EMI    15,948  burden  22.8%  Standard Personal Loan
+      reason: all rules passed
+ 7. Farah   REFERRED FAIR      15.50%  EMI     8,728  burden  26.1%  Secured Starter Loan
+      reason: self-employed needs a score of 700 or more
+ 8. Gokul   APPROVED EXCELLENT 10.50%  EMI    17,195  burden  31.0%  Premium Personal Loan
+      reason: all rules passed
+ 9. Imran   REFERRED GOOD      12.50%  EMI    10,036  burden  18.2%  Standard Personal Loan
+      reason: contract employment needs manual review
+10. Jaya    REJECTED EXCELLENT 10.50%  EMI    39,003  burden  54.4%  Premium Personal Loan
+      reason: EMI burden 54.4% is above 50%
+Loop finished normally: all 10 records were handled and the daily limit of 20 was not reached.
+Summary: approved=4, skipped as invalid=1
+
+Reading the output: Hema has zero income, so the record is skipped with continue. With a limit of 4 the loop breaks after Gokul, the fourth approval, and the last two applicants are carried over. With a limit of 20 all ten records are handled and the else branch runs.
+Task 5 – Driver script with edge cases
+driver.py imports the engine from main.py, runs 22 test applicants and prints a decision table next to the expected decision. Edge cases (zero income, negative age, credit score out of range, zero tenure) return INVALID from validate(), so the program neither crashes nor divides by zero.
+File: driver.py
+"""Driver script - decision table for normal and edge-case applicants (Day 11, Set 1).
+ 
+Run:  python driver.py
+"""
+from main import Applicant, Decision, evaluate
+ 
+ 
+def make(name: str, age: int = 30, income: float = 60000, score: int = 720,
+         employment: str = "SALARIED", loans: int = 0, emi: float = 0,
+         amount: float = 300000, months: int = 36) -> Applicant:
+    """Applicant with sensible defaults, so each test only changes what it tests."""
+    return Applicant(name, age, income, score, employment, loans, emi, amount, months)
+ 
+ 
+# (test description, applicant, expected decision)
+CASES: list[tuple[str, Applicant, str]] = [
+    ("Typical salaried, GOOD score", make("T01"), "APPROVED"),
+    ("Age on lower boundary (21)", make("T02", age=21), "APPROVED"),
+    ("Age on upper boundary (60)", make("T03", age=60), "APPROVED"),
+    ("Age below band (20)", make("T04", age=20), "REJECTED"),
+    ("Age above band (61)", make("T05", age=61), "REJECTED"),
+    ("Score 750 (EXCELLENT edge)", make("T06", score=750), "APPROVED"),
+    ("Score 650 (FAIR edge)", make("T07", score=650), "APPROVED"),
+    ("Score 649 (POOR)", make("T08", score=649), "REJECTED"),
+    ("Self-employed, score 700", make("T09", score=700, employment="SELF_EMPLOYED"), "APPROVED"),
+    ("Self-employed, score 699", make("T10", score=699, employment="SELF_EMPLOYED"), "REFERRED"),
+    ("Contract employee", make("T11", employment="CONTRACT"), "REFERRED"),
+    ("Unemployed", make("T12", employment="UNEMPLOYED"), "REJECTED"),
+    ("EMI burden about 45%", make("T13", income=40000, loans=1, emi=8000), "REFERRED"),
+    ("EMI burden about 55%", make("T14", income=40000, loans=1, emi=12000), "REJECTED"),
+    ("3 loans, EXCELLENT score", make("T15", score=780, loans=3, emi=6000), "APPROVED"),
+    ("3 loans, FAIR score", make("T16", score=680, loans=3, emi=6000), "REFERRED"),
+    ("4 existing loans", make("T17", loans=4, emi=6000), "REJECTED"),
+    ("EDGE: zero income", make("T18", income=0), "INVALID"),
+    ("EDGE: negative age", make("T19", age=-5), "INVALID"),
+    ("EDGE: score above range (950)", make("T20", score=950), "INVALID"),
+    ("EDGE: score below range (250)", make("T21", score=250), "INVALID"),
+    ("EDGE: zero tenure", make("T22", months=0), "INVALID"),
+]
+ 
+ 
+def main() -> None:
+    passed: int = 0
+    print(f"=== Driver: decision table for {len(CASES)} test applicants ===")
+    print(f"{'ID':<4} {'Test case':<31} {'Age':>4} {'Income':>7} {'Score':>5} "
+          f"{'Employment':<13} {'Decision':<9} {'Expected':<9} OK")
+    print(f"{'-' * 4} {'-' * 31} {'-' * 4} {'-' * 7} {'-' * 5} {'-' * 13} "
+          f"{'-' * 9} {'-' * 9} --")
+ 
+    edge_notes: list[str] = []
+    for label, applicant, expected in CASES:
+        result: Decision = evaluate(applicant)
+        matches: bool = result.decision == expected
+        passed += 1 if matches else 0
+        flag: str = "OK" if matches else "NO"
+        print(f"{applicant.name:<4} {label:<31} {applicant.age:>4} "
+              f"{applicant.monthly_income:>7,.0f} {applicant.credit_score:>5} "
+              f"{applicant.employment:<13} {result.decision:<9} {expected:<9} {flag}")
+        if result.decision == "INVALID":
+            edge_notes.append(f"  {applicant.name}: {result.reasons[0]}")
+ 
+    print(f"")
+    print(f"Edge cases rejected before any rule ran (no crash, no division by zero):")
+    for note in edge_notes:
+        print(f"{note}")
+    print(f"")
+    print(f"Result: {passed} of {len(CASES)} test cases matched the expected decision.")
+ 
+ 
+if __name__ == "__main__":
+    main()
+
+Console output: python driver.py
+=== Driver: decision table for 22 test applicants ===
+ID   Test case                        Age  Income Score Employment    Decision  Expected  OK
+---- ------------------------------- ---- ------- ----- ------------- --------- --------- --
+T01  Typical salaried, GOOD score      30  60,000   720 SALARIED      APPROVED  APPROVED  OK
+T02  Age on lower boundary (21)        21  60,000   720 SALARIED      APPROVED  APPROVED  OK
+T03  Age on upper boundary (60)        60  60,000   720 SALARIED      APPROVED  APPROVED  OK
+T04  Age below band (20)               20  60,000   720 SALARIED      REJECTED  REJECTED  OK
+T05  Age above band (61)               61  60,000   720 SALARIED      REJECTED  REJECTED  OK
+T06  Score 750 (EXCELLENT edge)        30  60,000   750 SALARIED      APPROVED  APPROVED  OK
+T07  Score 650 (FAIR edge)             30  60,000   650 SALARIED      APPROVED  APPROVED  OK
+T08  Score 649 (POOR)                  30  60,000   649 SALARIED      REJECTED  REJECTED  OK
+T09  Self-employed, score 700          30  60,000   700 SELF_EMPLOYED APPROVED  APPROVED  OK
+T10  Self-employed, score 699          30  60,000   699 SELF_EMPLOYED REFERRED  REFERRED  OK
+T11  Contract employee                 30  60,000   720 CONTRACT      REFERRED  REFERRED  OK
+T12  Unemployed                        30  60,000   720 UNEMPLOYED    REJECTED  REJECTED  OK
+T13  EMI burden about 45%              30  40,000   720 SALARIED      REFERRED  REFERRED  OK
+T14  EMI burden about 55%              30  40,000   720 SALARIED      REJECTED  REJECTED  OK
+T15  3 loans, EXCELLENT score          30  60,000   780 SALARIED      APPROVED  APPROVED  OK
+T16  3 loans, FAIR score               30  60,000   680 SALARIED      REFERRED  REFERRED  OK
+T17  4 existing loans                  30  60,000   720 SALARIED      REJECTED  REJECTED  OK
+T18  EDGE: zero income                 30       0   720 SALARIED      INVALID   INVALID   OK
+T19  EDGE: negative age                -5  60,000   720 SALARIED      INVALID   INVALID   OK
+T20  EDGE: score above range (950)     30  60,000   950 SALARIED      INVALID   INVALID   OK
+T21  EDGE: score below range (250)     30  60,000   250 SALARIED      INVALID   INVALID   OK
+T22  EDGE: zero tenure                 30  60,000   720 SALARIED      INVALID   INVALID   OK
+ 
+Edge cases rejected before any rule ran (no crash, no division by zero):
+  T18: zero income
+  T19: negative age (-5)
+  T20: credit score 950 out of range 300-900
+  T21: credit score 250 out of range 300-900
+  T22: loan amount and tenure must be positive
+ 
+Result: 22 of 22 test cases matched the expected decision.
