@@ -1,0 +1,107 @@
+$ python gen_logs.py
+Return code: 0
+STDOUT:
+wrote sample_server_1.log and sample_server_2.log
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+
+
+$ python log_analytics.py
+Return code: 0
+STDOUT:
+
+=== Task 1: lazy generator and malformed lines ===
+generator created, lines read so far: 0
+after taking 3 records, lines read: 3 (the file is NOT read in full)
+   2026-11-29 06:03:17 INFO auth-svc 85
+   2026-11-29 06:11:57 INFO orders-svc 157
+   2026-11-29 06:19:36 INFO auth-svc 134
+consumed the rest: 142 valid records from 150 lines
+malformed lines skipped inside the pipeline: 8
+  line   4: '2026-11-29 06:24:30 FATAL auth-svc 101ms request'   -> unknown level 'FATAL'
+  line  21: ''                                                   -> expected 6 fields, found 0
+  line  25: '2026-11-29 08:59:41 DEBUG orders-svc 12x4ms quer'   -> bad response time '12x4ms'
+  line  60: '2026-11-29 13:28:26 INFO'                           -> expected 6 fields, found 3
+  line  68: '2026-13-45 99:99:99 WARN search-svc 254ms connec'   -> month must be in 1..12
+  line  69: '2026-13-45 99:99:99 INFO auth-svc 126ms cache re'   -> month must be in 1..12
+
+=== Task 2: chain, groupby, islice ===
+chain joined 2 files: 284 valid records, 16 malformed lines skipped
+errors per hour (28 errors, 19 hours with errors):
+  2026-11-29 06:00  ## 2
+  2026-11-29 07:00  ## 2
+  2026-11-29 08:00  # 1
+  2026-11-29 09:00  # 1
+  2026-11-29 10:00  # 1
+  2026-11-29 13:00  # 1
+  2026-11-29 15:00  ## 2
+  2026-11-29 16:00  ### 3
+  2026-11-29 18:00  ## 2
+  2026-11-29 21:00  ## 2
+  2026-11-29 22:00  ### 3
+  2026-11-30 00:00  # 1
+  ...
+busiest hour: 2026-11-29 16:00 with 3 errors
+first 10 errors (islice stops the scan after 10):
+  11-29 06:25:39  orders-svc    480ms  upstream returned 503
+  11-29 06:51:04  auth-svc      201ms  null reference in handler
+  11-29 07:08:45  orders-svc    924ms  upstream returned 503
+  11-29 07:37:23  payment-svc   951ms  upstream returned 503
+  11-29 08:03:14  payment-svc   870ms  upstream returned 503
+  11-29 09:40:40  auth-svc      294ms  database timeout
+  11-29 10:40:25  payment-svc  1281ms  upstream returned 503
+  11-29 13:10:36  orders-svc    621ms  database timeout
+  11-29 15:26:40  orders-svc    666ms  null reference in handler
+  11-29 15:56:52  orders-svc    420ms  payment gateway unreachable
+groupby on UNSORTED data: 28 groups instead of 19 -> the same hour appears many times
+
+=== Task 3: defaultdict(list) and dictionary comprehension ===
+Service        Errors  Avg ms (errors)  Avg ms (all requests)
+auth-svc            9            298.7                  129.7
+orders-svc         11            726.0                  292.5
+payment-svc         5           1027.2                  384.7
+search-svc          3            328.0                  181.3
+
+=== Task 4: functools.reduce versus built-in max ===
+reduce: 1656  max: 1656  equal: True
+slowest record by reduce: payment-svc 1656 ms | same record as max(key=): True
+reduce on empty list without initial value -> TypeError: reduce() of empty iterable with no initial value
+max on empty list -> ValueError: max() iterable argument is empty
+with a default: reduce(..., [], 0) = 0 | max([], default=0) = 0
+
+=== Task 5: comprehension version versus explicit loop on 100,000 lines ===
+generated big_server.log (5.9 MB, 100,000 lines, about 2% malformed)
+identical results: True
+valid records: 98,021  errors: 7,933
+Version                       Time (s)    Peak memory (KB)
+comprehensions (list)            0.175              29,440
+explicit loop (streaming)        0.126                  24
+the comprehension version is 1.4x slower and uses 1,242x more peak memory
+
+Task 4 timing on 98,021 response times:
+  reduce(lambda)       4.18 ms
+  reduce(max)          2.19 ms
+  built-in max()       1.07 ms   (4x faster than reduce(lambda))
+
+STDERR:
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+

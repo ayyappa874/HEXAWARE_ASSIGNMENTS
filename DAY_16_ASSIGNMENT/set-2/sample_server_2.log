@@ -1,0 +1,150 @@
+2026-11-29 21:01:57 INFO search-svc 116ms cache refreshed
+2026-11-29 21:08:12 INFO payment-svc 116ms cache refreshed
+2026-11-29 21:16:33 INFO search-svc 257ms cache refreshed
+2026-11-29 21:18:09 WARN search-svc 268ms connection pool at 80%
+2026-11-29 21:26:22 WARN payment-svc 261ms slow response detected
+2026-11-29 21:30:22 INFO payment-svc 448ms cache refreshed
+2026-11-29 21:34:28 ERROR orders-svc 786ms null reference in handler
+2026-11-29 21:41:30 INFO orders-svc 132ms user logged in
+2026-11-29 21:50:22 INFO payment-svc 581ms user logged in
+2026-11-29 21:59:54 INFO search-svc 262ms user logged in
+2026-11-29 22:13:17 ERROR orders-svc 897ms payment gateway unreachable
+2026-11-29 22:28:11 INFO payment-svc 354ms user logged in
+2026-11-29 22:42:49 DEBUG orders-svc 209ms query plan chosen
+2026-11-29 22:50:04 ERROR auth-svc 321ms database timeout
+2026-11-29 22:54:19 ERROR auth-svc 105ms database timeout
+2026-11-29 22:59:11 INFO auth-svc 153ms request completed
+2026-11-29 23:04:21 WARN auth-svc 128ms slow response detected
+2026-11-29 23:11:29 INFO auth-svc 41ms request completed
+2026-11-29 23:12:54 INFO auth-svc 115ms user logged in
+2026-11-29 23:16:34 DEBUG auth-svc 118ms query plan chosen
+2026-11-29 23:21:47 INFO auth-svc 21ms user logged in
+2026-11-29 23:33:29 DEBUG auth-svc 93ms retry scheduled
+2026-11-29 23:39:44 INFO auth-svc 87ms user logged in
+2026-11-29 23:52:46 INFO payment-svc 175ms cache refreshed
+2026-11-29 23:55:30 INFO payment-svc 482ms user logged in
+2026-11-29 23:58:57 WARN search-svc 162ms connection pool at 80%
+2026-11-30 00:07:06 INFO
+2026-11-30 00:11:00 INFO payment-svc 600ms cache refreshed
+2026-11-30 00:16:12 INFO orders-svc 87ms user logged in
+2026-11-30 00:21:05 INFO search-svc 161ms cache refreshed
+2026-11-30 00:31:03 DEBUG payment-svc 116ms retry scheduled
+2026-11-30 00:33:56 INFO auth-svc 81ms request completed
+2026-11-30 00:38:02 DEBUG auth-svc 75ms query plan chosen
+2026-11-30 00:46:57 INFO orders-svc 158ms cache refreshed
+2026-11-30 00:51:32 DEBUG orders-svc 267ms query plan chosen
+2026-11-30 00:53:24 WARN payment-svc 176ms connection pool at 80%
+2026-11-30 01:03:15 ERROR auth-svc 528ms null reference in handler
+2026-11-30 01:10:36 INFO orders-svc 101ms request completed
+2026-11-30 01:24:49 INFO auth-svc 135ms request completed
+2026-13-45 99:99:99 INFO auth-svc 21ms user logged in
+2026-11-30 01:47:26 INFO orders-svc 148ms request completed
+2026-11-30 01:55:07 DEBUG payment-svc 433ms retry scheduled
+2026-11-30 02:00:27 INFO auth-svc 177ms user logged in
+2026-11-30 02:05:04 INFO auth-svc 178ms cache refreshed
+2026-11-30 02:06:48 DEBUG orders-svc 198ms retry scheduled
+2026-11-30 02:10:12 DEBUG search-svc 277ms retry scheduled
+2026-11-30 02:23:37 WARN orders-svc 398ms connection pool at 80%
+2026-11-30 02:27:17 INFO search-svc 248ms cache refreshed
+2026-11-30 02:29:43 INFO auth-svc 38ms user logged in
+2026-11-30 02:40:01 INFO orders-svc 84ms request completed
+2026-11-30 02:52:38 ERROR auth-svc 156ms null reference in handler
+2026-11-30 03:05:43 INFO search-svc 254ms request completed
+2026-11-30 03:08:37 INFO orders-svc 99ms user logged in
+2026-11-30 03:21:49 INFO payment-svc 241ms user logged in
+2026-11-30 03:26:49 INFO search-svc 104ms user logged in
+2026-11-30 03:28:19 WARN orders-svc 142ms connection pool at 80%
+2026-11-30 03:37:33 INFO search-svc 241ms cache refreshed
+2026-11-30 03:44:41 ERROR search-svc 213ms payment gateway unreachable
+2026-11-30 03:48:53 INFO orders-svc 375ms request completed
+2026-11-30 03:58:49 DEBUG orders-svc 382ms query plan chosen
+2026-11-30 04:00:06 INFO payment-svc 475ms request completed
+2026-11-30 04:02:48 INFO payment-svc 360ms cache refreshed
+2026-11-30 04:13:42 INFO payment-svc 88ms cache refreshed
+2026-11-30 04:22:55 INFO payment-svc 558ms cache refreshed
+2026-11-30 04:36:53 INFO auth-svc 144ms cache refreshed
+2026-11-30 04:49:07 INFO orders-svc 395ms user logged in
+2026-11-30 04:58:41 INFO auth-svc 177ms user logged in
+2026-11-30 05:12:29 ERROR orders-svc 540ms payment gateway unreachable
+2026-11-30 05:22:00 INFO orders-svc 395ms user logged in
+2026-11-30 05:27:49 INFO auth-svc 113ms request completed
+2026-11-30 05:35:20 INFO payment-svc 395ms user logged in
+2026-11-30 05:44:35 INFO search-svc 69ms user logged in
+2026-11-30 05:50:46 INFO search-svc 231ms cache refreshed
+2026-11-30 05:53:21 INFO payment-svc 480ms cache refreshed
+2026-11-30 05:56:54 DEBUG auth-svc 98ms query plan chosen
+2026-11-30 06:05:42 INFO search-svc 61ms request completed
+2026-11-30 06:20:40 DEBUG search-svc 139ms retry scheduled
+2026-11-30 06:27:22 INFO payment-svc 589ms user logged in
+2026-11-30 06:36:14 WARN orders-svc 377ms slow response detected
+2026-11-30 06:42:48 INFO payment-svc 560ms request completed
+2026-11-30 06:50:10 INFO payment-svc 218ms request completed
+2026-11-30 07:00:33 INFO orders-svc 225ms user logged in
+2026-11-30 07:11:42 INFO search-svc 234ms cache refreshed
+2026-11-30 07:23:29 DEBUG search-svc 67ms retry scheduled
+2026-11-30 07:32:44 INFO search-svc 255ms user logged in
+2026-11-30 07:36:54 INFO orders-svc 115ms request completed
+2026-11-30 07:40:45 INFO orders-svc 54ms cache refreshed
+2026-11-30 07:51:53 INFO search-svc 270ms cache refreshed
+2026-11-30 07:59:01 INFO orders-svc 98ms request completed
+2026-11-30 08:05:40 INFO orders-svc 234ms user logged in
+2026-11-30 08:09:52 INFO payment-svc 127ms user logged in
+2026-11-30 08:21:55 DEBUG auth-svc 56ms query plan chosen
+2026-11-30 08:30:15 INFO search-svc 97ms user logged in
+2026-11-30 08:33:14 INFO orders-svc 166ms request completed
+2026-11-30 08:42:19 INFO search-svc 76ms cache refreshed
+2026-11-30 08:54:39 ERROR orders-svc 846ms payment gateway unreachable
+2026-11-30 09:04:36 INFO auth-svc 135ms cache refreshed
+2026-11-30 09:17:12 INFO payment-svc 159ms user logged in
+2026-11-30 09:31:49 DEBUG search-svc 84ms retry scheduled
+2026-11-30 09:33:14 INFO auth-svc 106ms cache refreshed
+2026-11-30 09:42:20 FATAL orders-svc 121ms cache refreshed
+2026-11-30 09:52:35 INFO payment-svc 86ms cache refreshed
+2026-11-30 10:02:36 FATAL payment-svc 460ms connection pool at 80%
+2026-11-30 10:05:35 INFO orders-svc 158ms request completed
+2026-11-30 10:17:16 INFO orders-svc 318ms cache refreshed
+2026-11-30 10:29:47 INFO auth-svc 58ms cache refreshed
+2026-11-30 10:33:44 INFO search-svc 204ms user logged in
+2026-11-30 10:36:57 INFO search-svc 80ms cache refreshed
+2026-11-30 10:42:35 INFO orders-svc 193ms request completed
+2026-11-30 10:45:55 INFO auth-svc 27ms cache refreshed
+2026-11-30 10:50:21 INFO orders-svc 346ms request completed
+2026-11-30 11:02:01 INFO search-svc 273ms cache refreshed
+2026-11-30 11:16:11 WARN
+2026-11-30 11:19:01 INFO payment-svc 174ms cache refreshed
+2026-11-30 11:27:56 INFO payment-svc 241ms user logged in
+2026-11-30 11:33:39 WARN auth-svc 125ms connection pool at 80%
+2026-11-30 11:35:13 INFO auth-svc 89ms request completed
+2026-11-30 11:41:54 INFO orders-svc 353ms cache refreshed
+2026-11-30 11:46:19 INFO payment-svc 254ms user logged in
+2026-11-30 11:53:13 INFO search-svc 127ms cache refreshed
+2026-11-30 11:57:29 DEBUG search-svc 188ms query plan chosen
+2026-11-30 12:08:48 INFO orders-svc 163ms cache refreshed
+2026-11-30 12:19:38 WARN search-svc 136ms connection pool at 80%
+2026-11-30 12:34:05 WARN payment-svc 400ms slow response detected
+2026-11-30 12:39:27 DEBUG search-svc 255ms query plan chosen
+2026-11-30 12:52:35 INFO payment-svc 297ms request completed
+2026-11-30 13:06:44 INFO auth-svc 170ms user logged in
+2026-11-30 13:18:44 INFO orders-svc 171ms request completed
+2026-11-30 13:23:36 INFO search-svc 230ms cache refreshed
+2026-11-30 13:35:35 INFO auth-svc 86ms cache refreshed
+2026-11-30 13:47:11 DEBUG orders-svc 111ms retry scheduled
+2026-11-30 13:56:17 ERROR search-svc 420ms payment gateway unreachable
+2026-11-30 14:06:22 INFO auth-svc 174ms cache refreshed
+2026-11-30 14:08:17 INFO orders-svc 255ms request completed
+2026-11-30 14:11:00 INFO search-svc 296ms user logged in
+
+2026-11-30 14:27:13 INFO payment-svc 409ms request completed
+2026-11-30 14:38:43 INFO search-svc 82ms cache refreshed
+2026-11-30 14:41:11 INFO payment-svc 527ms cache refreshed
+2026-11-30 14:47:28 INFO search-svc 272ms request completed
+2026-11-30 14:54:31 DEBUG auth-svc 175ms retry scheduled
+2026-11-30 15:08:54 INFO search-svc 274ms user logged in
+2026-11-30 15:12:27 FATAL search-svc 252ms cache refreshed
+2026-11-30 15:25:39 INFO auth-svc 158ms cache refreshed
+2026-11-30 15:34:04 INFO payment-svc 266ms request completed
+
+2026-11-30 15:40:32 INFO payment-svc 492ms request completed
+2026-11-30 15:43:25 ERROR auth-svc 246ms payment gateway unreachable
+2026-11-30 15:46:10 INFO orders-svc 90ms cache refreshed
+2026-11-30 15:57:05 INFO auth-svc 154ms cache refreshed
