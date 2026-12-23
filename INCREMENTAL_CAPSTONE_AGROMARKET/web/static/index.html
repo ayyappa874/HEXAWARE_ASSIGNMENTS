@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroMarket Intelligence Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- AUTHENTICATION / REQUEST ACCOUNT VIEW -->
+  <section id="auth-view" class="auth-shell">
+    <div class="auth-card">
+      <div class="brand-badge">Capstone Platform | SQL Server + MongoDB + AI ML</div>
+      <h1>AgroMarket Intelligence</h1>
+      <p class="subtitle">AI-powered agricultural marketplace with batch freshness prediction, dynamic pricing, farm-to-fork traceability, and MongoDB audit trails.</p>
+
+      <div class="auth-tabs">
+        <button id="tab-signin" class="auth-tab active" type="button">Sign In</button>
+        <button id="tab-signup" class="auth-tab" type="button">Request Account</button>
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <label>User Code or Email
+          <input id="login-identifier" type="text" placeholder="admin@agromarket.local or ADM-001" required />
+        </label>
+        <label>Password
+          <input id="login-password" type="password" placeholder="Enter password" required />
+        </label>
+        <button class="btn btn-primary" type="submit">Sign In to Platform</button>
+
+        <div class="quick-fill">
+          <span>Quick fill ID:</span>
+          <button type="button" class="chip" data-fill="ADM-001">Admin</button>
+          <button type="button" class="chip" data-fill="FRM-001">Farmer (Ravi)</button>
+          <button type="button" class="chip" data-fill="BUY-001">Buyer (Priya)</button>
+        </div>
+      </form>
+
+      <form id="signup-form" class="form-stack hidden">
+        <p class="hint">New accounts remain <strong>PENDING</strong> until a Market Admin approves them.</p>
+        <div class="grid-2">
+          <label>User Code
+            <input id="req-code" type="text" placeholder="FRM-002" required />
+          </label>
+          <label>Full Name
+            <input id="req-name" type="text" placeholder="Suresh Reddy" required />
+          </label>
+        </div>
+        <label>Email Address
+          <input id="req-email" type="email" placeholder="suresh@agromarket.local" required />
+        </label>
+        <div class="grid-2">
+          <label>Password (min 6 chars)
+            <input id="req-password" type="password" minlength="6" required />
+          </label>
+          <label>Requested Role
+            <select id="req-role" required>
+              <option value="FARMER">Farmer</option>
+              <option value="BUYER">Buyer</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit for Admin Approval</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION DASHBOARD -->
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-dot">AM</div>
+        <div>
+          <div class="brand-title">AgroMarket</div>
+          <div class="brand-sub">Intelligence Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-btn active" data-panel="panel-overview" type="button">Overview &amp; AI Freshness</button>
+        <button class="nav-btn" data-panel="panel-catalog" type="button">Produce &amp; Inventory</button>
+        <button class="nav-btn" data-panel="panel-orders" type="button">Orders &amp; Deliveries</button>
+        <button class="nav-btn" data-panel="panel-trace" type="button">Traceability Timeline</button>
+        <button class="nav-btn" data-panel="panel-admin" data-roles="MARKET_ADMIN" type="button">Market Admin Console</button>
+        <button class="nav-btn" data-panel="panel-reports" type="button">Reports (R1–R3)</button>
+        <button class="nav-btn" data-panel="panel-audit" data-roles="MARKET_ADMIN" type="button">MongoDB Audit Logs</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div id="user-name" class="user-name">-</div>
+          <div id="user-meta" class="user-meta">-</div>
+        </div>
+        <button id="logout-btn" class="btn btn-outline full-width" type="button">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- PANEL 1: OVERVIEW & AI FRESHNESS -->
+      <section id="panel-overview" class="panel active">
+        <div class="panel-header">
+          <div>
+            <h2>Marketplace Overview &amp; AI Freshness Predictor</h2>
+            <p class="muted">Live KPIs paired with our scikit-learn RandomForest shelf-life model.</p>
+          </div>
+          <button id="btn-refresh-overview" class="btn btn-outline" type="button">Refresh KPIs</button>
+        </div>
+
+        <div id="kpi-grid" class="kpi-grid"></div>
+
+        <div id="alerts-card" class="card hidden">
+          <h3>Operational Spoilage &amp; Low-Stock Alerts</h3>
+          <div id="alerts-list"></div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>AI-FEFO Smart Batch Allocator</h3>
+            <p class="muted mb-12">Auto-selects non-expired batches ordered by shortest AI remaining shelf life to minimize spoilage waste.</p>
+            <form id="fefo-form" class="form-stack">
+              <div class="grid-3">
+                <label>Produce Keyword
+                  <input id="fefo-produce" type="text" value="Tomato" required />
+                </label>
+                <label>Requested Qty (kg)
+                  <input id="fefo-qty" type="number" min="0.5" step="0.5" value="15" required />
+                </label>
+                <label>Est. Unit Price (₹)
+                  <input id="fefo-price" type="number" min="1" step="0.5" value="40" required />
+                </label>
+              </div>
+              <button class="btn btn-primary" type="submit">Compute AI-FEFO Allocation Plan</button>
+            </form>
+            <div id="fefo-result" class="result-box hidden"></div>
+          </div>
+
+          <div class="card">
+            <h3>ML Model Benchmark Card</h3>
+            <p class="muted mb-12">Live cross-validated evaluation metrics from trained scikit-learn pipelines.</p>
+            <div id="model-metrics-box">Loading model cards...</div>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>Predict Produce Freshness (ML Model)</h3>
+            <form id="freshness-form" class="form-stack">
+              <div class="grid-2">
+                <label>Produce Type
+                  <select id="ai-produce">
+                    <option>Tomato</option>
+                    <option>Potato</option>
+                    <option>Onion</option>
+                    <option>Apple</option>
+                    <option>Banana</option>
+                    <option>Carrot</option>
+                  </select>
+                </label>
+                <label>Harvest Age (days)
+                  <input id="ai-age" type="number" min="0" value="3" required />
+                </label>
+              </div>
+              <div class="grid-3">
+                <label>Temp (°C)
+                  <input id="ai-temp" type="number" step="0.1" value="6" required />
+                </label>
+                <label>Humidity (%)
+                  <input id="ai-humidity" type="number" min="0" max="100" step="0.1" value="80" required />
+                </label>
+                <label>Quality (0–10)
+                  <input id="ai-quality" type="number" min="0" max="10" step="0.1" value="8" required />
+                </label>
+              </div>
+              <button class="btn btn-primary" type="submit">Predict Remaining Shelf Life</button>
+            </form>
+            <div id="ai-result" class="result-box hidden"></div>
+          </div>
+
+          <div class="card">
+            <h3>Live Harvest Batch Freshness &amp; Dynamic Pricing</h3>
+            <div class="toolbar mb-12">
+              <select id="ai-batch-select"></select>
+              <button id="btn-predict-batch" class="btn btn-primary" type="button">Analyze Batch</button>
+            </div>
+            <div id="ai-batch-result" class="result-box hidden"></div>
+            <hr class="divider" />
+            <form id="price-rec-form" class="form-stack">
+              <div class="grid-3">
+                <label>Produce
+                  <select id="rec-produce-select"></select>
+                </label>
+                <label>Base Price
+                  <input id="rec-base-price" type="number" min="1" step="0.5" value="40" required />
+                </label>
+                <label>Shelf Days
+                  <input id="rec-days" type="number" min="0" step="0.1" value="6" required />
+                </label>
+              </div>
+              <button class="btn btn-outline" type="submit">Save Dynamic Price Recommendation</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: PRODUCE & INVENTORY -->
+      <section id="panel-catalog" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Produce Catalog, Harvest Batches &amp; Inventory</h2>
+            <p class="muted">Live SQL Server stock tracking across available and reserved quantities.</p>
+          </div>
+          <button id="btn-refresh-catalog" class="btn btn-outline" type="button">Reload Catalog</button>
+        </div>
+
+        <div class="card">
+          <h3>Current Inventory Levels</h3>
+          <div id="inventory-table"></div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>Produce Catalog</h3>
+            <div id="produce-table"></div>
+          </div>
+          <div class="card">
+            <h3>Harvest Batches</h3>
+            <div id="batches-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: ORDERS & DELIVERIES -->
+      <section id="panel-orders" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Orders &amp; Deliveries</h2>
+            <p class="muted">Atomic <code>SERIALIZABLE</code> stock reservation and lifecycle management.</p>
+          </div>
+          <button id="btn-refresh-orders" class="btn btn-outline" type="button">Reload Orders</button>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>Orders</h3>
+            <div id="orders-table"></div>
+          </div>
+          <div class="card">
+            <h3>Add Item to Order</h3>
+            <form id="order-item-form" class="form-stack">
+              <div class="grid-2">
+                <label>Order
+                  <select id="oi-order-select"></select>
+                </label>
+                <label>Harvest Batch
+                  <select id="oi-batch-select"></select>
+                </label>
+              </div>
+              <div class="grid-2">
+                <label>Quantity
+                  <input id="oi-qty" type="number" min="0.1" step="0.1" value="2" required />
+                </label>
+                <label>Unit Price
+                  <input id="oi-price" type="number" min="0.1" step="0.1" value="40" required />
+                </label>
+              </div>
+              <button class="btn btn-primary" type="submit">Reserve Stock &amp; Add Item</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Deliveries</h3>
+          <div id="deliveries-table"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: TRACEABILITY -->
+      <section id="panel-trace" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Farm-to-Fork Traceability Timeline</h2>
+            <p class="muted">End-to-end provenance log for every harvest batch.</p>
+          </div>
+          <button id="btn-refresh-trace" class="btn btn-outline" type="button">Reload Events</button>
+        </div>
+
+        <div class="card">
+          <h3>Log Traceability Event</h3>
+          <form id="trace-form" class="grid-form">
+            <select id="trace-batch-select"></select>
+            <input id="trace-type" type="text" placeholder="Event Type (e.g. Cold Storage)" required />
+            <input id="trace-location" type="text" placeholder="Location" />
+            <input id="trace-desc" type="text" placeholder="Description" />
+            <button class="btn btn-primary" type="submit">Add Event</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Traceability Events</h3>
+          <div id="trace-table"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 5: ADMIN CONSOLE -->
+      <section id="panel-admin" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Market Admin Console</h2>
+            <p class="muted">Manage registered farmers, buyers, and pending account approvals.</p>
+          </div>
+          <button id="btn-refresh-admin" class="btn btn-outline" type="button">Reload Admin Data</button>
+        </div>
+
+        <div class="card">
+          <h3>Pending User Requests</h3>
+          <div id="pending-users-table"></div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>Registered Farmers</h3>
+            <div id="farmers-table"></div>
+          </div>
+          <div class="card">
+            <h3>Registered Buyers</h3>
+            <div id="buyers-table"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 6: REPORTS R1-R3 -->
+      <section id="panel-reports" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Enterprise Reports (R1–R3)</h2>
+            <p class="muted">Live SQL Server analytics powered by views and ranking functions.</p>
+          </div>
+          <button id="btn-refresh-reports" class="btn btn-outline" type="button">Reload Reports</button>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>R1 – Farmer Revenue &amp; Sales</h3>
+            <div id="r1-chart" class="bar-list"></div>
+            <div id="r1-table"></div>
+          </div>
+          <div class="card">
+            <h3>R3 – Top Produce Demand</h3>
+            <div id="r3-chart" class="bar-list"></div>
+            <div id="r3-table"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>R2 – Batch Inventory &amp; Expiry Risk</h3>
+          <div id="r2-table"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 7: MONGODB AUDIT LOGS -->
+      <section id="panel-audit" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>MongoDB Activity Logs (AgroMarketAuditDB)</h2>
+            <p class="muted">Live BSON audit trail and <code>$group</code> operation counts.</p>
+          </div>
+          <div class="toolbar">
+            <input id="audit-search-record" type="text" placeholder="Record ID (e.g. ORD-2, BAT-1)" />
+            <button id="btn-refresh-audit" class="btn btn-primary" type="button">Search / Refresh</button>
+            <button id="btn-verify-audit" class="btn btn-outline" type="button">Verify SHA-256 Chain</button>
+          </div>
+        </div>
+
+        <div id="audit-verify-banner" class="result-box hidden"></div>
+
+        <div class="card">
+          <h3>Operation Counts (MongoDB Aggregation)</h3>
+          <div id="audit-counts" class="counts-row"></div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Audit Events</h3>
+          <div id="audit-logs-table"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

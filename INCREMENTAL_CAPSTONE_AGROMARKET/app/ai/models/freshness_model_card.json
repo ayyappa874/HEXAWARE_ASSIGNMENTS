@@ -1,0 +1,35 @@
+{
+  "model_family": "freshness_shelf_life",
+  "selected_model": "GradientBoostingRegressor",
+  "version": "2.0.0",
+  "trained_at_utc": "2026-12-23T06:58:02.903954+00:00",
+  "dataset_rows": 1200,
+  "features": [
+    "produce_type",
+    "harvest_age_days",
+    "storage_temperature",
+    "humidity",
+    "initial_quality"
+  ],
+  "target": "remaining_shelf_life_days",
+  "metrics": {
+    "cv_rmse_5fold": 2.0662,
+    "test_mae": 1.1209,
+    "test_rmse": 1.9684,
+    "test_r2": 0.9543
+  },
+  "benchmarks": {
+    "RandomForestRegressor": {
+      "cv_rmse_5fold": 2.3721,
+      "test_mae": 1.2916,
+      "test_rmse": 2.4904,
+      "test_r2": 0.9269
+    },
+    "GradientBoostingRegressor": {
+      "cv_rmse_5fold": 2.0662,
+      "test_mae": 1.1209,
+      "test_rmse": 1.9684,
+      "test_r2": 0.9543
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "model_family": "demand_7d_forecast",
+  "selected_model": "GradientBoostingRegressor",
+  "version": "1.0.0",
+  "trained_at_utc": "2026-12-23T06:58:09.495471+00:00",
+  "dataset_rows": 720,
+  "features": [
+    "produce_type",
+    "month",
+    "day_of_week",
+    "unit_price",
+    "base_price",
+    "avg_freshness_score",
+    "rainfall_mm"
+  ],
+  "target": "demand_7d_kg",
+  "metrics": {
+    "test_mae": 12.191,
+    "test_rmse": 15.472,
+    "test_r2": 0.9483
+  }
+}
