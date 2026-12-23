@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill-Gap &amp; Upskilling Learning Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- AUTHENTICATION / REQUEST ACCOUNT VIEW -->
+  <section id="auth-view" class="auth-shell">
+    <div class="auth-card">
+      <div class="brand-badge">Hexaware Capstone | SQL Server + MongoDB</div>
+      <h1>Skill-Gap &amp; Upskilling Learning Platform</h1>
+      <p class="subtitle">Identify competency gaps, recommend upskilling courses, manage waitlists, and audit skill progression.</p>
+
+      <div class="auth-tabs">
+        <button id="tab-signin" class="auth-tab active" type="button">Sign In</button>
+        <button id="tab-signup" class="auth-tab" type="button">Request New Employee</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="login-form" class="form-stack">
+        <label>Employee Code or Email
+          <input id="login-identifier" type="text" placeholder="ayyappa874@gmail.com or EMP-104" required />
+        </label>
+        <label>Password
+          <input id="login-password" type="password" placeholder="Enter password" required />
+        </label>
+        <button class="btn btn-primary" type="submit">Sign In to Platform</button>
+
+        <div class="quick-fill">
+          <span>Quick fill ID:</span>
+          <button type="button" class="chip" data-fill="ayyappa874@gmail.com">Admin (Ayyappa)</button>
+          <button type="button" class="chip" data-fill="EMP-102">Manager (EMP-102)</button>
+          <button type="button" class="chip" data-fill="EMP-104">Employee (EMP-104)</button>
+        </div>
+      </form>
+
+      <!-- Pending Employee Request Form -->
+      <form id="signup-form" class="form-stack hidden">
+        <p class="hint">Submitted accounts stay <strong>PENDING</strong> until an L&amp;D Admin approves them into the Employee database.</p>
+        <div class="grid-2">
+          <label>Employee Code
+            <input id="req-code" type="text" placeholder="EMP-109" required />
+          </label>
+          <label>Full Name
+            <input id="req-name" type="text" placeholder="Karthik Rao" required />
+          </label>
+        </div>
+        <label>Email Address
+          <input id="req-email" type="email" placeholder="karthik@skillgap.local" required />
+        </label>
+        <div class="grid-2">
+          <label>Password (min 6 chars)
+            <input id="req-password" type="password" minlength="6" required />
+          </label>
+          <label>Target Job Role
+            <select id="req-role" required></select>
+          </label>
+        </div>
+        <button class="btn btn-primary" type="submit">Submit for Admin Approval</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION DASHBOARD -->
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-dot">SG</div>
+        <div>
+          <div class="brand-title">SkillGap</div>
+          <div class="brand-sub">Learning Platform</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-btn active" data-panel="panel-overview" type="button">Skill Gap &amp; Profile</button>
+        <button class="nav-btn" data-panel="panel-courses" type="button">Courses &amp; Enrolments</button>
+        <button class="nav-btn" data-panel="panel-manager" data-roles="MANAGER,LD_ADMIN" type="button">Manager Team View</button>
+        <button class="nav-btn" data-panel="panel-admin" data-roles="LD_ADMIN" type="button">L&amp;D Admin Console</button>
+        <button class="nav-btn" data-panel="panel-reports" data-roles="MANAGER,LD_ADMIN" type="button">Reports (R1–R3)</button>
+        <button class="nav-btn" data-panel="panel-audit" data-roles="LD_ADMIN" type="button">MongoDB Audit Logs</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div id="user-name" class="user-name">-</div>
+          <div id="user-meta" class="user-meta">-</div>
+        </div>
+        <button id="logout-btn" class="btn btn-outline full-width" type="button">Sign Out / Switch User</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- PANEL 1: OVERVIEW & SKILL GAP -->
+      <section id="panel-overview" class="panel active">
+        <div class="panel-header">
+          <div>
+            <h2>My Profile &amp; Skill-Gap Analysis</h2>
+            <p class="muted">Compare current proficiency against any target organizational role (FR3).</p>
+          </div>
+          <div class="toolbar">
+            <select id="gap-target-role"></select>
+            <button id="btn-calc-gap" class="btn btn-primary" type="button">Calculate Gap</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="overview-kpis"></div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>Skill Proficiency Comparison (1–5)</h3>
+            <div id="skill-gap-bars" class="bar-list"></div>
+          </div>
+          <div class="card">
+            <h3>My Recorded Skills</h3>
+            <div id="my-skills-table"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recommended Courses for Weak &amp; Missing Skills</h3>
+          <div id="recommended-courses-table"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: COURSES & ENROLMENTS -->
+      <section id="panel-courses" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Course Catalog &amp; My Enrolments</h2>
+            <p class="muted">Live capacity bars (BR1 auto-waitlist when full, BR2 duplicate prevention).</p>
+          </div>
+          <button id="btn-refresh-courses" class="btn btn-outline" type="button">Refresh</button>
+        </div>
+        <div id="course-cards" class="course-grid"></div>
+        <div class="card">
+          <h3>My Enrolments &amp; Waitlist Status</h3>
+          <div id="my-enrolments-table"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: MANAGER TEAM VIEW -->
+      <section id="panel-manager" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Manager Team Oversight</h2>
+            <p class="muted">Inspect direct reports, skill gaps, and team course progress.</p>
+          </div>
+          <button id="btn-refresh-manager" class="btn btn-outline" type="button">Refresh Team</button>
+        </div>
+        <div class="card">
+          <h3>Permitted Employees</h3>
+          <div id="team-employees-table"></div>
+        </div>
+        <div class="card">
+          <h3>Team Learning Progress</h3>
+          <div id="team-progress-table"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: L&D ADMIN CONSOLE -->
+      <section id="panel-admin" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>L&amp;D Admin Console</h2>
+            <p class="muted">Approve pending accounts, manage catalog, promote waitlists, and record completions (BR3/FR5).</p>
+          </div>
+          <button id="btn-refresh-admin" class="btn btn-outline" type="button">Refresh All</button>
+        </div>
+
+        <div class="card highlight-card">
+          <h3>Pending Employee Approvals</h3>
+          <p class="muted small">Requests stay staged in <code>PendingEmployee</code> until approved into <code>Employee</code>.</p>
+          <div id="pending-approvals-table"></div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>Active Course Enrolments (Record Completion)</h3>
+            <div id="admin-enrolments-table"></div>
+          </div>
+          <div class="card">
+            <h3>FIFO Waitlists</h3>
+            <div id="admin-waitlists-table"></div>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>Create Course</h3>
+            <form id="admin-create-course" class="form-stack">
+              <div class="grid-2">
+                <input id="new-crs-code" placeholder="CRS-107" required />
+                <input id="new-crs-cap" type="number" min="1" placeholder="Capacity" required />
+              </div>
+              <input id="new-crs-title" placeholder="Course Title" required />
+              <button class="btn btn-primary" type="submit">Create Course</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>Assign Baseline Employee Skill</h3>
+            <form id="admin-add-emp-skill" class="form-stack">
+              <div class="grid-3">
+                <select id="skill-emp-select" required></select>
+                <select id="skill-id-select" required></select>
+                <input id="skill-level-input" type="number" min="1" max="5" placeholder="1-5" required />
+              </div>
+              <button class="btn btn-primary" type="submit">Add Baseline Skill</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 5: REPORTS R1-R3 -->
+      <section id="panel-reports" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Enterprise Reports (R1–R3)</h2>
+            <p class="muted">Live SQL Server analytics powered by views and ranking functions.</p>
+          </div>
+          <button id="btn-refresh-reports" class="btn btn-outline" type="button">Reload Reports</button>
+        </div>
+
+        <div class="split-grid">
+          <div class="card">
+            <h3>R2 – Course Completion Rate (%)</h3>
+            <div id="r2-chart" class="bar-list"></div>
+            <div id="r2-table"></div>
+          </div>
+          <div class="card">
+            <h3>R3 – Most Required Skills Across Roles</h3>
+            <div id="r3-chart" class="bar-list"></div>
+            <div id="r3-table"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>R1 – Skill Gap per Employee</h3>
+          <div id="r1-table"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 6: MONGODB AUDIT LOGS -->
+      <section id="panel-audit" class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>MongoDB Activity Logs (SkillGapAuditDB)</h2>
+            <p class="muted">Live BSON audit trail and <code>$group</code> operation counts.</p>
+          </div>
+          <div class="toolbar">
+            <input id="audit-search-record" type="text" placeholder="Filter by Record ID (e.g. EMP-104:ROLE-2)" />
+            <button id="btn-refresh-audit" class="btn btn-primary" type="button">Search / Refresh</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Operation Counts (MongoDB Aggregation)</h3>
+          <div id="audit-counts" class="counts-row"></div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Audit Events</h3>
+          <div id="audit-logs-table"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
